@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "Cancer Support",
+    "slug": "cancer-support-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "cancer-support",
+    "userInterfaceStyle": "light",
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.student.cancersupport"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#2A9D8F"
+      },
+      "package": "com.student.cancersupport"
+    },
+    "plugins": [
+      "expo-router"
+    ]
+  }
+}
