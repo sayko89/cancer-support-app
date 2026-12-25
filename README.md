@@ -20,7 +20,9 @@ Altı temel konuyu Türkçe anlatır, konularda arama yapar ve kullanıcının k
 
 <div align="center"><sub>Ekran görüntüleri web sürümünden alındı. Kullanıcı ve hikayeler örnektir.</sub></div>
 
-> **Bu uygulama tıbbi tavsiye vermez.** Metinler genel bilgidir ve bir hekim tarafından incelenmedi. Tanı ve tedavi için doktorunuza danışın, acil durumda 112'yi arayın.
+> **Bu uygulama tıbbi tavsiye vermez.** Metinler genel bilgidir ve bir hekim tarafından incelenmedi. Tanı ve tedavi için doktoruna danış, acil durumda 112'yi ara.
+
+Kanser Destek, verilen bir tasarım panosu ve teknik gereksinimlere göre geliştirilen bir öğrenci projesidir. İlk sürümü Mart 2026'da yazıldı. 1.1.0 sürümünde Expo SDK 58'e geçti, arayüzün tamamı Türkçe oldu, arama ve cihazda kayıt eklendi.
 
 ## Ne yapıyor?
 
@@ -50,7 +52,7 @@ npm start
 | Android emülatörü | `npm run android` |
 | iOS simülatörü (macOS) | `npm run ios` |
 
-Giriş için herhangi bir e-posta ve şifre yazılabilir; şifre kontrol edilmez. Gerçek şifreni yazma.
+Denemek için `ayse@ornek.com` gibi bir e-posta ve rastgele bir şifre yeterli. Şifre kontrol edilmez, gerçek şifreni yazma.
 
 ## Nasıl çalışır?
 
@@ -94,7 +96,7 @@ GitHub Actions her push'ta testleri çalıştırır ve uygulamayı web, Android 
 ## Sınırlar
 
 - Hikayeler kullanıcılar arasında paylaşılmaz; bunun için sunucu ve içerik denetimi gerekir.
-- Tıbbi metinler NCI sayfaları temel alınarak düzenlendi ama uzman onayından geçmedi. Bağlantı verilen sayfalar İngilizcedir.
+- Tıbbi metinler uzman onayından geçmedi. Ateş uyarısı, evreler ve tedavi türleri NCI sayfalarıyla karşılaştırıldı, metnin geri kalanı satır satır kontrol edilmedi. Bağlantı verilen sayfalar İngilizcedir.
 - 1.1.0 sürümü tarayıcıda uçtan uca denendi. Android ve iOS paketleri derleniyor ama gerçek telefonda henüz denenmedi.
 - Hesap silme ve şifre sıfırlama yok.
 
