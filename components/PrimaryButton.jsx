@@ -1,27 +1,21 @@
-import { TouchableOpacity, Text, StyleSheet, ActivityIndicator } from 'react-native';
+import { TouchableOpacity, Text, StyleSheet } from 'react-native';
 import { Colors } from '../constants/colors';
 
-export default function PrimaryButton({ title, onPress, loading = false, variant = 'filled', style }) {
+export default function PrimaryButton({ title, onPress, variant = 'filled', style }) {
   const filled = variant === 'filled';
 
   return (
     <TouchableOpacity
       onPress={onPress}
       activeOpacity={0.82}
-      disabled={loading}
+      accessibilityRole="button"
       style={[
         styles.button,
         filled ? styles.filled : styles.outline,
         style,
       ]}
     >
-      {loading ? (
-        <ActivityIndicator color={filled ? '#fff' : Colors.primary} />
-      ) : (
-        <Text style={[styles.label, filled ? styles.labelFilled : styles.labelOutline]}>
-          {title}
-        </Text>
-      )}
+      <Text style={[styles.label, filled ? styles.labelFilled : styles.labelOutline]}>{title}</Text>
     </TouchableOpacity>
   );
 }

@@ -1,106 +1,68 @@
-import {
-  View,
-  Text,
-  TextInput,
-  StyleSheet,
-  ScrollView,
-  KeyboardAvoidingView,
-  Platform,
-} from 'react-native';
 import { useState } from 'react';
+import { View, Text, StyleSheet, ScrollView, KeyboardAvoidingView, Platform, TouchableOpacity } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useExperiences } from '../../context/ExperiencesContext';
 import PrimaryButton from '../../components/PrimaryButton';
+import TextField from '../../components/TextField';
 import { Colors } from '../../constants/colors';
+import { CATEGORIES } from '../../lib/categories';
+import { DESCRIPTION_MAX, TITLE_MAX, validateExperience } from '../../lib/validation';
 
 const TIPS = [
-  { icon: 'heart-outline', text: 'Yazınızda nazik ve destekleyici olun.' },
-  { icon: 'shield-outline', text: 'Gizliliğinizi koruyun — kişisel bilgilerinizi paylaşmaktan kaçının.' },
-  { icon: 'people-outline', text: 'Hikayeniz başkalarına umut olabilir.' },
+  { icon: 'heart-outline', text: 'Nazik ve destekleyici bir dil kullanın.' },
+  { icon: 'shield-outline', text: 'Ad, telefon ve hastane bilgisi gibi kişisel bilgileri yazmayın.' },
+  { icon: 'medkit-outline', text: 'İlaç ya da doz önermeyin; tedavi kişiden kişiye değişir.' },
 ];
+
+const EMPTY = { title: '', description: '', category: null };
 
 export default function UploadScreen() {
   const router = useRouter();
   const { addExperience } = useExperiences();
-
-  const [title, setTitle] = useState('');
-  const [description, setDescription] = useState('');
+  const [form, setForm] = useState(EMPTY);
   const [errors, setErrors] = useState({});
-  const [success, setSuccess] = useState(false);
 
-  function validate() {
-    const newErrors = {};
-    if (!title.trim()) newErrors.title = 'Lütfen bir başlık girin.';
-    else if (title.trim().length < 5) newErrors.title = 'Başlık en az 5 karakter olmalıdır.';
-    if (!description.trim()) newErrors.description = 'Lütfen deneyiminizi yazın.';
-    else if (description.trim().length < 20)
-      newErrors.description = 'Lütfen en az 20 karakter yazın.';
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
+  function change(field) {
+    return (value) => {
+      setForm((f) => ({ ...f, [field]: value }));
+      setErrors((e) => ({ ...e, [field]: undefined }));
+    };
+  }
+
+  function clear() {
+    setForm(EMPTY);
+    setErrors({});
   }
 
   function handleSubmit() {
-    if (!validate()) return;
-
-    addExperience(title.trim(), description.trim());
-
-    // Show inline success banner, then navigate automatically
-    setSuccess(true);
-    setTimeout(() => {
-      setSuccess(false);
-      setTitle('');
-      setDescription('');
-      setErrors({});
-      router.push('/(tabs)/experiences');
-    }, 1800);
-  }
-
-  function handleClear() {
-    setTitle('');
-    setDescription('');
-    setErrors({});
-    setSuccess(false);
+    const found = validateExperience(form);
+    setErrors(found);
+    if (Object.keys(found).length > 0) return;
+    addExperience(form);
+    clear();
+    router.navigate('/experiences');
   }
 
   return (
-    <KeyboardAvoidingView
-      style={styles.flex}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-    >
+    <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : 'height'} keyboardVerticalOffset={90}>
       <ScrollView
         style={styles.flex}
         contentContainerStyle={styles.container}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
-        {/* Hero */}
         <View style={styles.hero}>
-          <View style={styles.heroIcon}>
-            <Ionicons name="create" size={32} color="#FFFFFF" />
-          </View>
-          <Text style={styles.heroTitle}>Hikayeni Paylaş</Text>
+          <Text style={styles.heroTitle} accessibilityRole="header">Hikayenizi yazın</Text>
           <Text style={styles.heroSubtext}>
-            Deneyiminiz, benzer bir süreçten geçen birine gerçek bir fark yaratabilir.
+            Bu sürümde sunucu yok: yazdığınız hikaye yalnızca bu cihazda saklanır, başkasına gönderilmez.
           </Text>
         </View>
 
-        {/* ── Inline success banner ── */}
-        {success && (
-          <View style={styles.successBanner}>
-            <Ionicons name="checkmark-circle" size={22} color={Colors.success} />
-            <View style={styles.successTextGroup}>
-              <Text style={styles.successTitle}>Hikayeniz Paylaşıldı! 🎉</Text>
-              <Text style={styles.successSub}>Deneyimler ekranına yönlendiriliyorsunuz…</Text>
-            </View>
-          </View>
-        )}
-
-        {/* Guidelines */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Topluluk Kuralları</Text>
-          {TIPS.map((tip, i) => (
-            <View key={i} style={styles.tipRow}>
+          <Text style={styles.sectionTitle}>Yazarken</Text>
+          {TIPS.map((tip) => (
+            <View key={tip.icon} style={styles.tipRow}>
               <View style={styles.tipIcon}>
                 <Ionicons name={tip.icon} size={16} color={Colors.primary} />
               </View>
@@ -109,77 +71,48 @@ export default function UploadScreen() {
           ))}
         </View>
 
-        {/* Form */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Hikayeniz</Text>
-
-          {/* Title */}
-          <View style={styles.fieldGroup}>
-            <Text style={styles.label}>Başlık</Text>
-            <View style={[styles.inputWrapper, errors.title && styles.inputError]}>
-              <TextInput
-                style={styles.input}
-                placeholder="Hikayenize anlamlı bir başlık verin…"
-                placeholderTextColor={Colors.textMuted}
-                value={title}
-                onChangeText={(t) => {
-                  setTitle(t);
-                  if (errors.title) setErrors((e) => ({ ...e, title: null }));
-                }}
-                maxLength={80}
-                editable={!success}
-              />
-            </View>
-            <View style={styles.inputMeta}>
-              {errors.title ? <Text style={styles.errorText}>{errors.title}</Text> : <View />}
-              <Text style={styles.charCount}>{title.length}/80</Text>
-            </View>
+          <Text style={styles.label}>Siz kimsiniz?</Text>
+          <View style={styles.categoryRow}>
+            {CATEGORIES.map((c) => {
+              const selected = form.category === c.id;
+              return (
+                <TouchableOpacity
+                  key={c.id}
+                  onPress={() => change('category')(c.id)}
+                  style={[styles.category, selected && styles.categorySelected]}
+                  accessibilityRole="radio"
+                  accessibilityState={{ checked: selected }}
+                >
+                  <Text style={[styles.categoryText, selected && styles.categoryTextSelected]}>{c.label}</Text>
+                </TouchableOpacity>
+              );
+            })}
           </View>
+          <Text style={styles.errorText}>{errors.category ?? ''}</Text>
 
-          {/* Description */}
-          <View style={styles.fieldGroup}>
-            <Text style={styles.label}>Deneyiminiz</Text>
-            <View style={[styles.textareaWrapper, errors.description && styles.inputError]}>
-              <TextInput
-                style={styles.textarea}
-                placeholder="Yolculuğunuzu, size yardımcı olanları ya da benzer durumda olanlara mesajınızı yazın…"
-                placeholderTextColor={Colors.textMuted}
-                multiline
-                numberOfLines={8}
-                textAlignVertical="top"
-                value={description}
-                onChangeText={(t) => {
-                  setDescription(t);
-                  if (errors.description) setErrors((e) => ({ ...e, description: null }));
-                }}
-                maxLength={1000}
-                editable={!success}
-              />
-            </View>
-            <View style={styles.inputMeta}>
-              {errors.description ? (
-                <Text style={styles.errorText}>{errors.description}</Text>
-              ) : (
-                <View />
-              )}
-              <Text style={styles.charCount}>{description.length}/1000</Text>
-            </View>
-          </View>
-
-          <PrimaryButton
-            title={success ? 'Paylaşıldı ✓' : 'Hikayeyi Yayınla'}
-            onPress={handleSubmit}
-            style={styles.submitBtn}
-            loading={success}
+          <TextField
+            label="Başlık"
+            placeholder="Hikayenize bir başlık verin"
+            maxLength={TITLE_MAX}
+            showCount
+            value={form.title}
+            onChangeText={change('title')}
+            error={errors.title}
           />
-          <PrimaryButton
-            title="Formu Temizle"
-            onPress={handleClear}
-            variant="outline"
+          <TextField
+            label="Deneyiminiz"
+            placeholder="Neler yaşadınız, size ne yardımcı oldu?"
+            multiline
+            maxLength={DESCRIPTION_MAX}
+            showCount
+            value={form.description}
+            onChangeText={change('description')}
+            error={errors.description}
           />
+          <PrimaryButton title="Kaydet" onPress={handleSubmit} style={styles.submitBtn} />
+          <PrimaryButton title="Formu temizle" onPress={clear} variant="outline" />
         </View>
-
-        <View style={styles.bottomPad} />
       </ScrollView>
     </KeyboardAvoidingView>
   );
@@ -199,15 +132,6 @@ const styles = StyleSheet.create({
     borderBottomRightRadius: 28,
     marginBottom: 20,
   },
-  heroIcon: {
-    width: 68,
-    height: 68,
-    borderRadius: 34,
-    backgroundColor: 'rgba(255,255,255,0.2)',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 14,
-  },
   heroTitle: {
     fontSize: 22,
     fontWeight: '800',
@@ -217,34 +141,9 @@ const styles = StyleSheet.create({
   },
   heroSubtext: {
     fontSize: 14,
-    color: 'rgba(255,255,255,0.85)',
+    color: '#FFFFFF',
     textAlign: 'center',
     lineHeight: 20,
-  },
-
-  /* Inline success banner */
-  successBanner: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#E8F5E9',
-    marginHorizontal: 16,
-    marginBottom: 16,
-    borderRadius: 16,
-    padding: 16,
-    gap: 12,
-    borderLeftWidth: 4,
-    borderLeftColor: Colors.success,
-  },
-  successTextGroup: { flex: 1 },
-  successTitle: {
-    fontSize: 15,
-    fontWeight: '700',
-    color: '#2E7D32',
-    marginBottom: 2,
-  },
-  successSub: {
-    fontSize: 13,
-    color: '#388E3C',
   },
 
   section: {
@@ -286,46 +185,24 @@ const styles = StyleSheet.create({
     lineHeight: 19,
     paddingTop: 5,
   },
-  fieldGroup: { marginBottom: 18 },
   label: {
     fontSize: 13,
     fontWeight: '600',
     color: Colors.textSecondary,
     marginBottom: 8,
   },
-  inputWrapper: {
-    backgroundColor: Colors.background,
-    borderRadius: 12,
+  categoryRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  category: {
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    borderRadius: 20,
     borderWidth: 1.5,
     borderColor: Colors.border,
-    paddingHorizontal: 14,
-    height: 50,
-    justifyContent: 'center',
-  },
-  textareaWrapper: {
     backgroundColor: Colors.background,
-    borderRadius: 12,
-    borderWidth: 1.5,
-    borderColor: Colors.border,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    minHeight: 140,
   },
-  inputError: { borderColor: Colors.danger },
-  input: { fontSize: 15, color: Colors.textPrimary },
-  textarea: {
-    fontSize: 15,
-    color: Colors.textPrimary,
-    lineHeight: 22,
-    minHeight: 120,
-  },
-  inputMeta: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginTop: 5,
-  },
-  errorText: { fontSize: 12, color: Colors.danger },
-  charCount: { fontSize: 12, color: Colors.textMuted },
+  categorySelected: { backgroundColor: Colors.primary, borderColor: Colors.primary },
+  categoryText: { fontSize: 14, fontWeight: '600', color: Colors.textSecondary },
+  categoryTextSelected: { color: '#FFFFFF' },
+  errorText: { fontSize: 12, color: Colors.danger, marginTop: 5, marginBottom: 10 },
   submitBtn: { marginBottom: 10 },
-  bottomPad: { height: 20 },
 });

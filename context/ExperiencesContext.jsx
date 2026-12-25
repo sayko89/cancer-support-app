@@ -1,36 +1,33 @@
-import { createContext, useContext, useState } from 'react';
-import { initialExperiences } from '../data/experiences';
+import { createContext, useContext } from 'react';
+import { sampleExperiences } from '../data/experiences';
+import { usePersistentState } from '../hooks/usePersistentState';
+import { createExperience, isExperienceList, removeExperience } from '../lib/experiences';
+import { useSession } from './SessionContext';
 
 const ExperiencesContext = createContext(null);
+const EMPTY = [];
 
 export function ExperiencesProvider({ children }) {
-  const [experiences, setExperiences] = useState(initialExperiences);
+  const { user } = useSession();
+  const [stories, update, ready] = usePersistentState('experiences', EMPTY, isExperienceList);
 
-  function addExperience(title, description) {
-    const newEntry = {
-      id: String(Date.now()),
-      title,
-      description,
-      author: 'You',
-      date: new Date().toLocaleDateString('en-US', {
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric',
-      }),
-      category: 'Personal',
-    };
-    setExperiences((prev) => [newEntry, ...prev]);
-  }
+  const own = stories.filter((e) => e.owner === user?.email);
 
-  return (
-    <ExperiencesContext.Provider value={{ experiences, addExperience }}>
-      {children}
-    </ExperiencesContext.Provider>
-  );
+  const value = {
+    // Hikayeler yalnızca yazan hesaba görünür: aynı telefonu kullanan başka biri okuyamaz.
+    experiences: [...own.map((e) => ({ ...e, mine: true })), ...sampleExperiences],
+    ownCount: own.length,
+    addExperience: (fields) =>
+      update((list) => [createExperience({ ...fields, owner: user.email }), ...list]),
+    deleteExperience: (id) => update((list) => removeExperience(list, id, user.email)),
+  };
+
+  if (!ready) return null;
+  return <ExperiencesContext.Provider value={value}>{children}</ExperiencesContext.Provider>;
 }
 
 export function useExperiences() {
   const ctx = useContext(ExperiencesContext);
-  if (!ctx) throw new Error('useExperiences must be used inside ExperiencesProvider');
+  if (!ctx) throw new Error('useExperiences, ExperiencesProvider içinde kullanılmalı');
   return ctx;
 }
