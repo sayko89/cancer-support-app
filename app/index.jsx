@@ -1,5 +1,7 @@
 import { Redirect } from 'expo-router';
+import { useSession } from '../context/SessionContext';
 
 export default function Index() {
-  return <Redirect href="/(auth)/login" />;
+  const { user } = useSession();
+  return <Redirect href={user ? '/home' : '/login'} />;
 }
