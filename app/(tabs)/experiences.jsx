@@ -3,58 +3,43 @@ import { Ionicons } from '@expo/vector-icons';
 import { useExperiences } from '../../context/ExperiencesContext';
 import ExperienceCard from '../../components/ExperienceCard';
 import { Colors } from '../../constants/colors';
-
-function EmptyState() {
-  return (
-    <View style={styles.emptyContainer}>
-      <Ionicons name="chatbubbles-outline" size={52} color={Colors.textMuted} />
-      <Text style={styles.emptyTitle}>No experiences yet</Text>
-      <Text style={styles.emptyText}>
-        Be the first to share your story using the + button below.
-      </Text>
-    </View>
-  );
-}
-
-function ListHeader({ count }) {
-  return (
-    <View style={styles.headerBlock}>
-      <Text style={styles.headline}>Community Stories</Text>
-      <Text style={styles.subtext}>
-        Real experiences shared by patients, survivors, and caregivers.
-      </Text>
-      <View style={styles.countBadge}>
-        <Ionicons name="people" size={14} color={Colors.primary} />
-        <Text style={styles.countText}>{count} {count === 1 ? 'story' : 'stories'} shared</Text>
-      </View>
-    </View>
-  );
-}
+import { confirm } from '../../lib/confirm';
 
 export default function ExperiencesScreen() {
-  const { experiences } = useExperiences();
+  const { experiences, ownCount, deleteExperience } = useExperiences();
+
+  function handleDelete(item) {
+    confirm({
+      title: 'Hikayeyi sil',
+      message: `"${item.title}" bu cihazdan silinecek. Bu işlem geri alınamaz.`,
+      action: 'Sil',
+      onConfirm: () => deleteExperience(item.id),
+    });
+  }
 
   return (
-    <View style={styles.screen}>
-      <FlatList
-        data={experiences}
-        keyExtractor={(item) => item.id}
-        ListHeaderComponent={<ListHeader count={experiences.length} />}
-        renderItem={({ item }) => (
-          <ExperienceCard
-            title={item.title}
-            description={item.description}
-            author={item.author}
-            date={item.date}
-            category={item.category}
-          />
-        )}
-        ListEmptyComponent={<EmptyState />}
-        contentContainerStyle={styles.list}
-        showsVerticalScrollIndicator={false}
-        ListFooterComponent={<View style={{ height: 20 }} />}
-      />
-    </View>
+    <FlatList
+      style={styles.screen}
+      data={experiences}
+      keyExtractor={(item) => item.id}
+      ListHeaderComponent={
+        <View style={styles.headerBlock}>
+          <Text style={styles.headline} accessibilityRole="header">Deneyim hikayeleri</Text>
+          <Text style={styles.subtext}>
+            "Örnek" etiketli hikayeler kurgusaldır. Kendi yazdıklarınızı yalnızca siz görürsünüz.
+          </Text>
+          <View style={styles.countBadge}>
+            <Ionicons name="create-outline" size={14} color={Colors.primary} />
+            <Text style={styles.countText}>
+              {ownCount === 0 ? 'Henüz hikaye yazmadınız' : `${ownCount} hikayeniz var`}
+            </Text>
+          </View>
+        </View>
+      }
+      renderItem={({ item }) => <ExperienceCard experience={item} onDelete={() => handleDelete(item)} />}
+      contentContainerStyle={styles.list}
+      showsVerticalScrollIndicator={false}
+    />
   );
 }
 
@@ -64,8 +49,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.background,
   },
   list: {
-    paddingTop: 0,
-    flexGrow: 1,
+    paddingBottom: 20,
   },
   headerBlock: {
     backgroundColor: Colors.primary,
@@ -84,14 +68,14 @@ const styles = StyleSheet.create({
   },
   subtext: {
     fontSize: 14,
-    color: 'rgba(255,255,255,0.8)',
+    color: '#FFFFFF',
     lineHeight: 20,
     marginBottom: 16,
   },
   countBadge: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(255,255,255,0.9)',
+    backgroundColor: '#FFFFFF',
     paddingHorizontal: 14,
     paddingVertical: 7,
     borderRadius: 20,
@@ -102,25 +86,5 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: '600',
     color: Colors.primary,
-  },
-  emptyContainer: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 40,
-    paddingVertical: 60,
-  },
-  emptyTitle: {
-    fontSize: 18,
-    fontWeight: '700',
-    color: Colors.textSecondary,
-    marginTop: 16,
-    marginBottom: 8,
-  },
-  emptyText: {
-    fontSize: 14,
-    color: Colors.textMuted,
-    textAlign: 'center',
-    lineHeight: 20,
   },
 });

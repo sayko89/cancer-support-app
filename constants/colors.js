@@ -1,16 +1,17 @@
+// Metin renkleri, üzerinde durdukları zeminde en az 4,5:1 kontrast verecek şekilde seçildi
+// (test/contrast.test.js bunu kontrol eder).
 export const Colors = {
-  primary: '#2A9D8F',
-  primaryDark: '#1F7A6E',
-  primaryLight: '#52B788',
-  secondary: '#264653',
+  primary: '#1F7A6E',
+  primaryDark: '#175C53',
   background: '#F0F7F4',
   surface: '#FFFFFF',
   border: '#C8E6DC',
   textPrimary: '#264653',
-  textSecondary: '#5A7A72',
-  textMuted: '#8FA9A2',
+  textSecondary: '#4A665F',
+  textMuted: '#56706A',
   accent: '#E9C46A',
-  danger: '#E76F51',
-  success: '#52B788',
-  shadowColor: '#2A9D8F',
+  danger: '#B8432A',
+  warningBg: '#FFF8E1',
+  warningText: '#6B5700',
+  shadowColor: '#1F7A6E',
 };

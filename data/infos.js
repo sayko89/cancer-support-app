@@ -1,178 +1,257 @@
+// Her konu: kısa açıklama, bölümler, varsa öne çıkan uyarı ve daha fazla okuma için NCI
+// (ABD Ulusal Kanser Enstitüsü) sayfası. Metinler bir hekim tarafından incelenmedi.
 export const infos = [
   {
     id: '1',
-    title: 'Understanding Cancer Diagnosis',
-    shortDescription:
-      'Learn what happens after a cancer diagnosis and how to understand your medical reports.',
-    content: `Receiving a cancer diagnosis can be overwhelming. Understanding your diagnosis is the first step toward making informed decisions about your care.
-
-A cancer diagnosis typically includes information about the type of cancer, its stage, and the grade. The stage tells you how large the tumor is and whether it has spread. The grade describes how abnormal the cancer cells look compared to normal cells.
-
-After diagnosis, your doctor will recommend a series of tests such as blood tests, imaging scans (CT, MRI, PET), and sometimes additional biopsies to get a complete picture of your condition.
-
-Key terms to understand:
-• Stage I–IV: Indicates how advanced the cancer is
-• Grade 1–3: Describes how quickly cancer may grow
-• Biomarkers: Specific proteins or genes that may guide treatment
-• Tumor board: A team of specialists who review your case
-
-Don't hesitate to ask your doctor to explain your diagnosis in plain language. Bringing a trusted person to appointments can help you remember important information. Writing down your questions beforehand is also highly recommended.`,
+    title: 'Kanser tanısını anlamak',
+    icon: 'document-text-outline',
+    shortDescription: 'Tanıdan sonra neler olur, raporunuzdaki evre ve derece ne anlama gelir?',
+    sections: [
+      {
+        text: 'Kanser tanısı almak insana ağır gelebilir. Tanınızı anlamak, tedaviyle ilgili kararlara katılmanızı kolaylaştırır.',
+      },
+      {
+        heading: 'Raporda neler yazar?',
+        text: 'Raporda genellikle kanserin türü, evresi ve derecesi bulunur. Evre, tümörün büyüklüğünü ve yayılıp yayılmadığını anlatır. Derece, kanser hücrelerinin mikroskop altında normal hücrelerden ne kadar farklı göründüğünü gösterir.',
+      },
+      {
+        heading: 'Hangi testler istenebilir?',
+        text: 'Doktorunuz durumu daha iyi görmek için kan testleri, görüntüleme (BT, MR, PET) ve bazen ek biyopsi isteyebilir.',
+      },
+      {
+        heading: 'Sık geçen terimler',
+        items: [
+          'Evre 0: Anormal hücreler var ama çevre dokuya yayılmamış.',
+          'Evre I–III: Sayı büyüdükçe tümör daha büyük ya da çevre dokulara daha çok yayılmıştır.',
+          'Evre IV: Kanser vücudun uzak bölgelerine yayılmıştır.',
+          'Derece: Hücrelerin ne kadar hızlı büyüyüp yayılabileceği hakkında fikir verir.',
+          'Biyobelirteç: Tedavi seçimine yardımcı olabilen protein ya da gen değişiklikleri.',
+          'Tümör konseyi: Dosyanızı birlikte değerlendiren uzman ekip.',
+        ],
+      },
+      {
+        heading: 'Randevuya hazırlanırken',
+        items: [
+          'Sorularınızı önceden yazın.',
+          'Güvendiğiniz birini yanınızda götürün.',
+          'Anlamadığınız yeri sade bir dille yeniden anlatmasını isteyin.',
+        ],
+      },
+    ],
+    source: { label: 'NCI: Cancer Staging', url: 'https://www.cancer.gov/about-cancer/diagnosis-staging/staging' },
   },
   {
     id: '2',
-    title: 'Treatment Options Overview',
-    shortDescription:
-      'A guide to common cancer treatments including surgery, chemotherapy, and radiation therapy.',
-    content: `Modern cancer treatment uses several approaches, often in combination. Your oncology team will recommend a treatment plan based on your specific diagnosis, stage, and overall health.
-
-Surgery
-Surgery removes cancerous tissue from your body. It may be used alone or alongside other treatments. Modern techniques such as minimally invasive surgery reduce recovery time.
-
-Chemotherapy
-Chemotherapy uses drugs to kill rapidly dividing cancer cells. It can be administered intravenously or in pill form. Side effects vary but may include fatigue, nausea, and hair loss. These are usually temporary.
-
-Radiation Therapy
-Radiation therapy uses high-energy beams to destroy cancer cells. It can be delivered externally (a machine outside the body) or internally (brachytherapy). Treatment is usually given daily over several weeks.
-
-Immunotherapy
-Immunotherapy helps your immune system recognize and fight cancer cells. It has shown remarkable results in certain cancers and may cause fewer side effects than traditional chemotherapy.
-
-Targeted Therapy
-These drugs target specific molecules involved in cancer growth. Because they act more precisely, they tend to have different — sometimes fewer — side effects than chemotherapy.
-
-Hormone Therapy
-Used for hormone-sensitive cancers like some breast and prostate cancers, this treatment slows or stops cancer growth by reducing hormone levels or blocking their effect.
-
-Always discuss the potential benefits and side effects of each option with your medical team before making a decision.`,
+    title: 'Tedavi seçenekleri',
+    icon: 'medkit-outline',
+    shortDescription: 'Cerrahi, kemoterapi, radyoterapi ve diğer tedaviler kısaca nasıl çalışır?',
+    sections: [
+      {
+        text: 'Kanser tedavisinde çoğu zaman birden fazla yöntem birlikte kullanılır. Tedavi planını onkoloji ekibiniz tanınıza, evreye ve genel sağlığınıza göre önerir.',
+      },
+      {
+        heading: 'Cerrahi',
+        text: 'Kanserli doku ameliyatla çıkarılır. Tek başına ya da diğer tedavilerle birlikte uygulanabilir.',
+      },
+      {
+        heading: 'Kemoterapi',
+        text: 'Hızlı çoğalan hücreleri öldüren ya da büyümelerini yavaşlatan ilaçlar kullanılır. Damardan ya da hap olarak verilebilir. Yorgunluk, bulantı ve saç dökülmesi görülebilir; yan etkiler ilaca göre değişir.',
+      },
+      {
+        heading: 'Radyoterapi',
+        text: 'Yüksek doz ışınla kanser hücreleri öldürülür ve tümör küçültülür. Işın vücut dışındaki bir cihazdan ya da vücut içine yerleştirilen bir kaynaktan (brakiterapi) verilebilir.',
+      },
+      {
+        heading: 'İmmünoterapi',
+        text: 'Bağışıklık sisteminin kanserle savaşmasına yardım eder. Her kanser türünde kullanılmaz ve kendine özgü yan etkileri vardır.',
+      },
+      {
+        heading: 'Hedefe yönelik tedavi',
+        text: 'Kanser hücrelerinin büyümesini, bölünmesini ve yayılmasını sağlayan değişiklikleri hedef alır.',
+      },
+      {
+        heading: 'Hormon tedavisi',
+        text: 'Büyümek için hormon kullanan bazı meme ve prostat kanserlerini yavaşlatır ya da durdurur.',
+      },
+      {
+        text: 'Karar vermeden önce her seçeneğin yararını ve yan etkilerini tedavi ekibinizle konuşun.',
+      },
+    ],
+    source: { label: 'NCI: Types of Cancer Treatment', url: 'https://www.cancer.gov/about-cancer/treatment/types' },
   },
   {
     id: '3',
-    title: 'Managing Side Effects',
-    shortDescription:
-      'Practical tips for managing common side effects of cancer treatment like fatigue, nausea, and pain.',
-    content: `Cancer treatments can cause side effects that affect your daily life. Knowing how to manage them can greatly improve your quality of life during treatment.
-
-Fatigue
-Cancer-related fatigue is the most common side effect. Unlike everyday tiredness, it is not fully relieved by rest.
-• Schedule rest periods throughout the day
-• Light exercise such as walking can actually reduce fatigue
-• Prioritize activities that are most important to you
-• Ask for help with daily tasks
-
-Nausea and Vomiting
-• Eat small, frequent meals rather than three large ones
-• Avoid spicy, greasy, or strong-smelling foods
-• Stay hydrated with clear liquids such as water or ginger tea
-• Talk to your doctor about anti-nausea medication
-
-Hair Loss
-Hair loss (alopecia) is common with some chemotherapy drugs. It is usually temporary.
-• Consider cutting hair short before treatment begins
-• Use gentle shampoos and a soft brush
-• Protect your scalp from sun and cold
-
-Pain Management
-• Communicate openly with your medical team about your pain level
-• Pain medication can be adjusted to keep you comfortable
-• Complementary approaches such as relaxation techniques, massage, or acupuncture may help
-
-Mouth Sores
-• Rinse your mouth several times a day with a gentle saltwater solution
-• Avoid alcohol-based mouthwashes, spicy, or acidic foods
-• Keep your mouth moist by drinking water frequently
-
-Always report new or worsening side effects to your medical team. Many side effects can be managed effectively with the right support.`,
+    title: 'Yan etkilerle baş etmek',
+    icon: 'bandage-outline',
+    shortDescription: 'Yorgunluk, bulantı, ağrı, ağız yaraları ve ateş için pratik bilgiler.',
+    alert:
+      'Tedavi sırasında 38 °C ve üzeri ateş, titreme ya da başka bir enfeksiyon belirtisi olursa beklemeden tedavi ekibinizi arayın. Ulaşamıyorsanız acil servise gidin ya da 112’yi arayın. Ateş düşürücü almadan önce ekibinize danışın: ilaç, ateşi düşürüp ciddi bir sorunu gizleyebilir.',
+    sections: [
+      {
+        heading: 'Yorgunluk',
+        text: 'Kansere bağlı yorgunluk sık görülür ve dinlenmekle tamamen geçmeyebilir.',
+        items: [
+          'Güne kısa dinlenme araları koyun.',
+          'Ekibiniz uygun görüyorsa kısa yürüyüşler yorgunluğu azaltabilir.',
+          'Gücünüzü sizin için önemli olan işlere ayırın, gündelik işlerde yardım isteyin.',
+        ],
+      },
+      {
+        heading: 'Bulantı ve kusma',
+        items: [
+          'Üç büyük öğün yerine sık ve küçük öğünler deneyin.',
+          'Baharatlı, yağlı ve ağır kokulu yiyeceklerden uzak durun.',
+          'Az az ve sık sık sıvı alın.',
+          'Bulantı ilaçlarını doktorunuza sorun. Yediğinizi ya da içtiğinizi tutamıyorsanız ekibinizi arayın.',
+        ],
+      },
+      {
+        heading: 'Saç dökülmesi',
+        text: 'Bazı kemoterapi ilaçlarında görülür ve çoğunlukla geçicidir.',
+        items: [
+          'Tedaviden önce saçınızı kısaltmayı düşünebilirsiniz.',
+          'Yumuşak bir şampuan ve fırça kullanın.',
+          'Saç derinizi güneşten ve soğuktan koruyun.',
+        ],
+      },
+      {
+        heading: 'Ağrı',
+        items: [
+          'Ağrınızın yerini ve şiddetini ekibinize açıkça anlatın; ilaçlar buna göre ayarlanabilir.',
+          'Masaj ya da akupunktur gibi yöntemleri denemeden önce doktorunuza danışın.',
+        ],
+      },
+      {
+        heading: 'Ağız yaraları',
+        items: [
+          'Ağzınızı ılık tuzlu suyla gün içinde birkaç kez çalkalayın.',
+          'Alkollü gargaralardan, baharatlı ve asitli yiyeceklerden kaçının.',
+        ],
+      },
+      {
+        text: 'Yeni başlayan ya da artan her yan etkiyi tedavi ekibinize bildirin.',
+      },
+    ],
+    source: { label: 'NCI: Side Effects of Cancer Treatment', url: 'https://www.cancer.gov/about-cancer/treatment/side-effects' },
   },
   {
     id: '4',
-    title: 'Nutrition During Treatment',
-    shortDescription:
-      'How to maintain good nutrition and a healthy diet while undergoing cancer treatment.',
-    content: `Good nutrition is an important part of cancer treatment. Eating well helps your body handle the side effects of treatment, maintain strength, and support recovery.
-
-Why Nutrition Matters
-Cancer and its treatments can affect your appetite, digestion, and ability to absorb nutrients. A dietitian who specializes in oncology can help create a personalized eating plan.
-
-General Guidelines
-• Eat protein-rich foods at every meal: eggs, lean meats, fish, legumes, dairy, or tofu
-• Choose whole grains over refined carbohydrates
-• Eat a variety of colorful fruits and vegetables
-• Stay well-hydrated — aim for at least 8 glasses of water per day
-• Limit processed foods, added sugars, and alcohol
-
-When Eating Is Difficult
-• Try liquid nutrition supplements if solid food is hard to tolerate
-• Eat whenever you feel hungry, not just at set meal times
-• Cold or room-temperature foods may be better tolerated than hot foods
-• Soft foods are easier to eat if you have mouth sores
-
-Foods to Be Careful With
-Some supplements and foods may interact with treatment. Always check with your oncologist before taking herbal supplements or making major dietary changes.
-
-Ask your hospital or treatment center if a registered dietitian is available to work with you. Many cancer centers offer this service at no additional cost.`,
+    title: 'Tedavi sırasında beslenme',
+    icon: 'nutrition-outline',
+    shortDescription: 'İştah azaldığında ne yapılabilir, nelere dikkat etmek gerekir?',
+    alert:
+      'Bitkisel ürünler, vitaminler ve bazı besinler tedaviyle etkileşebilir. Kullanmadan ya da beslenmenizi değiştirmeden önce onkoloğunuza danışın.',
+    sections: [
+      {
+        text: 'Kanser ve tedavisi iştahınızı, sindiriminizi ve besinlerin emilimini etkileyebilir. İhtiyaçlar kişiden kişiye değiştiği için en doğru planı onkoloji alanında çalışan bir diyetisyen çıkarır.',
+      },
+      {
+        heading: 'Genel öneriler',
+        items: [
+          'Öğünlere yumurta, balık, yağsız et, baklagil ya da süt ürünü gibi protein kaynakları ekleyin.',
+          'Farklı renklerde sebze ve meyveler ile tam tahılları tercih edin.',
+          'Günde ne kadar sıvı almanız gerektiğini ekibinize sorun; bazı durumlarda sıvı kısıtlanabilir.',
+        ],
+      },
+      {
+        heading: 'Yemek zor geldiğinde',
+        items: [
+          'Öğün saatini beklemeden, acıktığınızda yiyin.',
+          'Gün içinde 5–6 küçük öğün, üç büyük öğünden kolay gelebilir.',
+          'Soğuk ya da ılık yiyecekler sıcaklardan daha rahat yenebilir.',
+          'Ağız yaranız varsa yumuşak yiyecekler seçin.',
+          'Katı yiyecekler zor geliyorsa sıvı beslenme ürünlerini diyetisyeninize sorun.',
+        ],
+      },
+      {
+        text: 'Tedavi gördüğünüz merkezde görüşebileceğiniz bir diyetisyen olup olmadığını sorun.',
+      },
+    ],
+    source: { label: 'NCI: Eating Hints (PDF)', url: 'https://www.cancer.gov/publications/patient-education/eatinghints.pdf' },
   },
   {
     id: '5',
-    title: 'Emotional & Mental Health Support',
-    shortDescription:
-      'Understanding the emotional impact of cancer and finding the right mental health support.',
-    content: `A cancer diagnosis affects not only the body but also the mind and emotions. Feelings of fear, sadness, anger, and anxiety are completely normal and valid.
-
-Common Emotional Responses
-• Shock and disbelief after diagnosis
-• Fear about the future, treatment, and mortality
-• Grief over lost health or changes to your lifestyle
-• Anxiety about pain, side effects, or becoming a burden
-• Depression, which is more common in cancer patients than the general population
-• Moments of hope, resilience, and even post-traumatic growth
-
-When to Seek Help
-Consider talking to a mental health professional if you:
-• Feel persistently sad or hopeless for more than two weeks
-• Have lost interest in activities you once enjoyed
-• Experience anxiety that interferes with daily life
-• Have thoughts of self-harm
-
-Sources of Support
-• Oncology social workers: Available at most cancer centers to help with emotional and practical needs
-• Psychologists and counselors: Can provide therapy tailored to cancer patients
-• Support groups: Meeting others with similar experiences reduces isolation
-• Chaplains or spiritual care providers: For those who find comfort in spirituality
-
-Supporting a Loved One
-If you are caring for someone with cancer, your own mental health matters too. Caregiver burnout is real — seek support for yourself as well.
-
-You do not have to face this alone. Reaching out is a sign of strength, not weakness.`,
+    title: 'Duygusal destek',
+    icon: 'heart-outline',
+    shortDescription: 'Korku, üzüntü ve kaygıyla baş ederken nereden destek alınabilir?',
+    alert:
+      'Kendinize zarar verme düşünceniz varsa ya da kendinizi güvende hissetmiyorsanız yalnız kalmayın: hemen 112’yi arayın ya da en yakın acil servise gidin.',
+    sections: [
+      {
+        text: 'Kanser tanısı bedeni olduğu kadar duyguları da etkiler. Korku, üzüntü, öfke ve kaygı bu süreçte sık yaşanır.',
+      },
+      {
+        heading: 'Sık yaşanan duygular',
+        items: [
+          'Tanıdan sonra şaşkınlık ve inanamama',
+          'Gelecek ve tedavi hakkında korku',
+          'Sağlığın ve alışılmış düzenin kaybına üzülme',
+          'Başkalarına yük olma kaygısı',
+          'Yalnızlık ya da suçluluk',
+          'Umut ve minnettarlık',
+        ],
+      },
+      {
+        heading: 'Ne zaman destek almalı?',
+        text: 'Şunlardan birini yaşıyorsanız doktorunuza ya da bir ruh sağlığı uzmanına söyleyin:',
+        items: [
+          'İki haftadan uzun süren üzüntü ya da umutsuzluk',
+          'Eskiden sevdiğiniz şeylere ilgi duymama',
+          'Günlük hayatı zorlaştıran kaygı',
+        ],
+      },
+      {
+        heading: 'Kimlerden destek alınabilir?',
+        items: [
+          'Hastanenizdeki sosyal hizmet uzmanı',
+          'Psikolog ya da psikiyatrist',
+          'Hasta destek grupları',
+          'Size iyi geliyorsa manevi destek görevlileri',
+        ],
+      },
+      {
+        heading: 'Hasta yakınıysanız',
+        text: 'Bakım vermek yorucudur ve sizin de desteğe ihtiyacınız olabilir. İşleri paylaşmak ve kendinize zaman ayırmak bencillik değildir.',
+      },
+    ],
+    source: { label: 'NCI: Emotions and Cancer', url: 'https://www.cancer.gov/about-cancer/coping/feelings' },
   },
   {
     id: '6',
-    title: 'Life After Cancer Treatment',
-    shortDescription:
-      'What to expect during survivorship, follow-up care, and returning to everyday life.',
-    content: `Completing cancer treatment is a major milestone, but the journey continues. The period after treatment — often called survivorship — brings its own set of experiences and challenges.
-
-Follow-Up Care
-Regular check-ups after treatment are essential to monitor for signs of recurrence and manage any long-term side effects. Your oncologist will outline a personalized follow-up schedule.
-
-Long-Term Side Effects
-Some side effects of cancer treatment can persist for months or years:
-• Fatigue may continue long after treatment ends
-• Cognitive changes ("chemo brain") such as memory or concentration difficulties
-• Neuropathy (tingling or numbness in hands and feet)
-• Changes in sexual health or fertility
-• Increased risk of other cancers or heart disease in some cases
-
-Discuss any ongoing concerns with your medical team. Many long-term effects can be managed.
-
-Returning to Daily Life
-• Returning to work: Take it gradually. Talk to your employer about any adjustments you may need.
-• Physical activity: Regular, moderate exercise is beneficial for most cancer survivors
-• Relationships: Open communication with family and friends helps everyone adjust
-
-Fear of Recurrence
-A very common feeling among survivors is fear that the cancer will return. This anxiety can lessen over time. Support groups and counseling can help.
-
-Embracing Survivorship
-Many survivors describe a renewed appreciation for life, closer relationships, and a clearer sense of what matters most. Your experience is uniquely your own.`,
+    title: 'Tedaviden sonra yaşam',
+    icon: 'sunny-outline',
+    shortDescription: 'Kontroller, uzun süren etkiler ve gündelik hayata dönüş.',
+    sections: [
+      {
+        text: 'Tedavinin bitmesi rahatlatıcı olduğu kadar kaygı verici de olabilir. Yeni düzene alışmak zaman alır.',
+      },
+      {
+        heading: 'Kontroller',
+        text: 'Düzenli kontroller, kanserin geri dönüp dönmediğini ve tedavinin uzun süreli etkilerini izlemek için yapılır. Kontrol takviminizi doktorunuz belirler.',
+      },
+      {
+        heading: 'Uzun sürebilen etkiler',
+        items: [
+          'Yorgunluk',
+          'Unutkanlık ya da dikkat güçlüğü',
+          'El ve ayaklarda uyuşma ya da karıncalanma (nöropati)',
+          'Cinsel sağlık ve doğurganlıkla ilgili değişiklikler',
+          'Kalp, akciğer ya da kemik sorunları',
+        ],
+      },
+      {
+        heading: 'Gündelik hayata dönüş',
+        items: [
+          'İşe kademeli dönmeyi ve ihtiyaç duyduğunuz düzenlemeleri işvereninizle konuşun.',
+          'Size uygun egzersizi doktorunuza sorun.',
+          'Yakınlarınıza neye ihtiyacınız olduğunu açıkça söyleyin.',
+        ],
+      },
+      {
+        heading: 'Geri dönme korkusu',
+        text: 'Kanserin geri dönmesinden korkmak sık yaşanır. Bu korku uykunuzu ya da kontrollere gitmenizi etkiliyorsa ekibinize söyleyin.',
+      },
+    ],
+    source: { label: 'NCI: Life After Cancer Treatment', url: 'https://www.cancer.gov/about-cancer/coping/survivorship/new-normal' },
   },
 ];
